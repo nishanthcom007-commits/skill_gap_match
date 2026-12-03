@@ -6,6 +6,7 @@ Skill-Gap Matching with Verified Evidence and Bias Audit
 from collections import OrderedDict
 from functools import wraps
 import json
+import os
 from pathlib import Path
 import sqlite3
 from flask import Flask, render_template, request, redirect, url_for, flash, session
@@ -20,7 +21,7 @@ from modules.skill_extractor import SKILL_CATEGORIES, categorize_skill, extract_
 from modules.skill_gap import build_skill_gap_roadmap
 
 app = Flask(__name__)
-app.secret_key = "skillmatchai_development_secret"
+app.secret_key = os.environ.get("SECRET_KEY", "skillmatchai_development_secret")
 
 BASE_DIR = Path(__file__).resolve().parent
 UPLOAD_DIR = BASE_DIR / "uploads"
